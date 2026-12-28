@@ -14,3 +14,6 @@ jobs:
           dotnet-version: '9.0.x'
       - run: dotnet build --nologo
       - run: dotnet test --nologo
+
+  env:
+    Jwt__Key: test-only-key-not-a-real-secret-1234567890      
