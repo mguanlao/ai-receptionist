@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:5183
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "businessName": "Test Dental",
+  "timeZone": "Asia/Manila",
+  "email": "owner@test.com",
+  "password": "Passw0rd!123"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "owner@test.com", "password": "Passw0rd!123" }
+
+### Me
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{login.response.body.accessToken}}

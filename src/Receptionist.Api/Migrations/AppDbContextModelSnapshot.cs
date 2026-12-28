@@ -17,12 +17,12 @@ namespace Receptionist.Api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.34")
+                .HasAnnotation("ProductVersion", "9.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Receptionist.Api.Data.Appointment", b =>
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.Appointment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -58,7 +58,7 @@ namespace Receptionist.Api.Migrations
                     b.ToTable("Appointments");
                 });
 
-            modelBuilder.Entity("Receptionist.Api.Data.Conversation", b =>
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.Conversation", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -82,7 +82,7 @@ namespace Receptionist.Api.Migrations
                     b.ToTable("Conversations");
                 });
 
-            modelBuilder.Entity("Receptionist.Api.Data.Message", b =>
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.Message", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -107,7 +107,7 @@ namespace Receptionist.Api.Migrations
                     b.ToTable("Messages");
                 });
 
-            modelBuilder.Entity("Receptionist.Api.Data.MissedCall", b =>
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.MissedCall", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -135,7 +135,7 @@ namespace Receptionist.Api.Migrations
                     b.ToTable("MissedCalls");
                 });
 
-            modelBuilder.Entity("Receptionist.Api.Data.Tenant", b =>
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.Tenant", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -154,7 +154,7 @@ namespace Receptionist.Api.Migrations
                     b.ToTable("Tenants");
                 });
 
-            modelBuilder.Entity("Receptionist.Api.Data.User", b =>
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -180,7 +180,20 @@ namespace Receptionist.Api.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
+                    b.HasIndex("TenantId");
+
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Receptionist.Api.Data.Entities.User", b =>
+                {
+                    b.HasOne("Receptionist.Api.Data.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Tenant");
                 });
 #pragma warning restore 612, 618
         }
